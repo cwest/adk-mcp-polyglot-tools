@@ -1,0 +1,74 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: cwest/adk-mcp-polyglot-tools
+    source: https://github.com/cwest/adk-mcp-polyglot-tools
+    branch: main
+    commit: "4301b28f"
+    scope: [zoo_adk_agent/zoo_tour_guide/agent.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T16:50:46Z'
+    url: https://a2as.org/certified/agents/cwest/adk-mcp-polyglot-tools
+  signatures:
+    digest: sha256:R64w5jL0KdRZ2muL-Tm_f56bUI---IbjX0eK3QgJ6GI
+    key: ed25519:jmQRBBxL2-5mKKR9IpQ_wbIMa3RT1HtUVI4evzGrJdk
+    sig: ed25519:7rwgBjQ_cXSbWo9sb9iauEeTJeXWs0-WNa7IjiRsR3z3lFvX-h3kkQl1MrMG9gElpjR12TaX81ifOcuqTRKGAg
+
+agents:
+  root_agent:
+    type: instance
+    models: [gemini-2.5-flash]
+    tools: [mcp_tools]
+    mcp: [mcp_tools]
+    params:
+      name: zoo_tour_guide
+      instruction: [You are a helpful tour guide for a zoo. Use your tools to answer questions about the animals.]
+
+models:
+  gemini-2.5-flash:
+    type: literal
+    agents: [root_agent]
+
+tools:
+  mcp_tools:
+    type: mcp
+    agents: [root_agent]
+    params:
+      class: MCPToolset
+      mcp_server: mcp_tools
+
+mcp:
+  mcp_tools:
+    type: network
+    url: MCP_SERVER_URL
+    agents: [root_agent]
+    params:
+      class: MCPToolset
+      connection_type: StreamableHTTPConnectionParams
+      headers: get_auth_headers(MCP_SERVER_URL)
+
+imports:
+  Agent: google.adk.agents.Agent
+  agent: agent
+  id_token: google.oauth2.id_token
+  MCPToolset: google.adk.tools.mcp_tool.MCPToolset
+  os: os
+  requests: google.auth.transport.requests
+  StreamableHTTPConnectionParams: google.adk.tools.mcp_tool.StreamableHTTPConnectionParams
+
+functions:
+  get_auth_headers:
+    type: sync
+    module: zoo_adk_agent.zoo_tour_guide.agent
+    args: [mcp_server_url]
+    params:
+      returns: dict
+
+variables:
+  MCP_SERVER_URL:
+    type: env
+    params:
+      caller: [os.environ.get]
+      path: [zoo_adk_agent.zoo_tour_guide.agent]
