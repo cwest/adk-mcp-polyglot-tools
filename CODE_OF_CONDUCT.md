@@ -1,3 +1,4 @@
+<!-- repo:managed -->
 # Code of Conduct
 
 ## Our Pledge
