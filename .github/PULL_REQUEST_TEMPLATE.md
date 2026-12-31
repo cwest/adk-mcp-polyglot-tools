@@ -1,6 +1,18 @@
-Fixes #<issue_number_goes_here>
+<!-- repo:managed -->
+## Summary
 
-> It's a good idea to open an issue first for discussion.
+<!-- What does this PR do? Why? -->
 
-- [ ] Tests pass
-- [ ] Appropriate changes to documentation are included in the PR
+## Changes
+
+-
+
+## Test Plan
+
+<!-- How was this tested? -->
+
+## Checklist
+
+- [ ] Tests pass locally
+- [ ] Pre-commit hooks pass
+- [ ] Documentation updated (if applicable)

@@ -1,22 +1,26 @@
 ---
 name: Bug report
-about: Create a report to help us improve
-
+about: Report a bug
+labels: bug
 ---
 
-## Expected Behavior
+<!-- repo:managed -->
 
+## Description
 
-## Actual Behavior
+<!-- What's broken? -->
 
-
-## Steps to Reproduce the Problem
+## Steps to reproduce
 
 1.
-1.
-1.
+2.
+3.
 
-## Specifications
+## Expected behavior
 
+## Actual behavior
+
+## Environment
+
+- OS:
 - Version:
-- Platform:

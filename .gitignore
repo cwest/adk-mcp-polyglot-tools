@@ -1,3 +1,4 @@
+# repo:managed
 # Rust
 # Ignore build artifacts and caches
 /zoo_mcp_server_rust/target/
@@ -57,3 +58,21 @@ __pycache__/
 
 # Windows
 Thumbs.db
+
+
+# Added by 'repo fix'
+# Project-intrinsic ignores only. Editor, OS, AI-tool, and worktree ignores
+# belong in the global gitignore (dot_gitignore-global, wired as
+# core.excludesfile) so scaffolded repos stay tool-agnostic and
+# open-source-clean.
+# Common build artifacts
+node_modules/
+dist/
+build/
+target/
+.venv/
+coverage/
+# Secrets
+.env
+.env.*
+!.env.example
